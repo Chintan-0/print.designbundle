@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Environment variables (Sensitive!)
+.env
+.env.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+logs/
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Archives
+*.zip
+*.tar
+*.gz
+*.rar
+
+# Backup/Temp files
+*.bak
+*.tmp
+*backup*
+
+# Editor directories
+.vscode/
+.idea/
+
+# Database dumps (Optional: Keep schema, ignore dumps)
+data_dump.sql

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" href="https://designbundle.co.uk/wp-content/uploads/2025/12/brand-logo-icon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrintHub - Checkout</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/toast.js"></script>
+    <script>
+        // Protect Route
+        Auth.requireAuth();
+
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FCCB06',
+                        secondary: '#1F2937',
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* Credit Card Animation */
+        @keyframes card-tilt {
+
+            0%,
+            100% {
+                transform: rotate(0deg);
+            }
+
+            25% {
+                transform: rotate(-5deg);
+            }
+
+            75% {
+                transform: rotate(5deg);
+            }
+        }
+
+        @keyframes card-stripe {
+
+            0%,
+            100% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+
+            50% {
+                transform: translateX(-2px);
+                opacity: 0.7;
+            }
+        }
+
+        @keyframes card-swipe {
+            0% {
+                stroke-dasharray: 0 10;
+                opacity: 0;
+            }
+
+            100% {
+                stroke-dasharray: 10 0;
+                opacity: 1;
+            }
+        }
+
+        .group:hover .animate-card-tilt {
+            animation: card-tilt 0.6s ease-in-out;
+        }
+
+        .group:hover .animate-card-stripe {
+            animation: card-stripe 0.6s ease-in-out;
+        }
+
+        .group:hover .animate-card-swipe {
+            animation: card-swipe 0.6s ease-in-out;
+        }
+
+        /* Pound Animation */
+        @keyframes pound-draw {
+            0% {
+                stroke-dasharray: 0 100;
+                opacity: 0;
+            }
+
+            100% {
+                stroke-dasharray: 100 0;
+                opacity: 1;
+            }
+        }
+
+        .group:hover .animate-pound-curve {
+            animation: pound-draw 0.6s ease-in-out;
+        }
+
+        .group:hover .animate-pound-vert {
+            animation: pound-draw 0.6s ease-in-out 0.1s;
+        }
+
+        .group:hover .animate-pound-mid {
+            animation: pound-draw 0.6s ease-in-out 0.2s;
+        }
+
+        .group:hover .animate-pound-base {
+            animation: pound-draw 0.6s ease-in-out 0.3s;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 font-sans text-gray-900" style="visibility: hidden;">
+    <div class="max-w-6xl mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="flex items-center gap-4 mb-8">
+            <a href="cart.html" class="flex items-center gap-2 text-gray-500 hover:text-secondary font-medium">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
+                Back to Cart
+            </a>
+            <h1 class="text-3xl font-bold ml-auto mr-auto">Checkout</h1>
+            <div class="w-24"></div> <!-- Spacer -->
+        </div>
+
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Left Column: Forms -->
+            <div class="flex-1 space-y-6">
+                <!-- Shipping -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+                        Shipping Information
+                    </h2>
+                    <form id="shipping-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="col-span-2 md:col-span-1">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">First Name</label>
+                            <input type="text" id="checkout-fname" required
+                                class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all">
+                        </div>
+                        <div class="col-span-2 md:col-span-1">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
+                            <input type="text" id="checkout-lname" required
+                                class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all">
+                        </div>
+                        <div class="col-span-2 md:col-span-1">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Mobile Number</label>
+                            <input type="tel" id="checkout-mobile" placeholder="+1234567890" required
+                                class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all">
+                        </div>
+                        <div class="col-span-2 md:col-span-1">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">City</label>
+                            <input type="text" id="checkout-city" required
+                                class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all">
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Address</label>
+                            <input type="text" id="checkout-address" required
+                                class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
+                                placeholder="123 Print Street">
+                        </div>
+                        <div class="col-span-2 md:col-span-1">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Postcode</label>
+                            <input type="text" id="checkout-postcode" required
+                                class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all">
+                        </div>
+                    </form>
+                </div>
+
+
+            </div>
+
+            <!-- Right Column: Summary -->
+            <div class="w-full lg:w-96">
+                <div class="bg-secondary text-white p-6 rounded-2xl shadow-xl lg:sticky lg:top-8">
+                    <h2 class="text-xl font-bold mb-6">Order Summary</h2>
+                    <div id="order-items" class="space-y-4 mb-6 max-h-[300px] overflow-y-auto custom-scrollbar">
+                        <!-- Items populated via JS -->
+                    </div>
+
+                    <div class="border-t border-gray-700 pt-4 space-y-2 mb-6">
+                        <div class="flex justify-between text-gray-400">
+                            <span>Subtotal</span>
+                            <span id="summary-subtotal">£0.00</span>
+                        </div>
+                        <div class="flex justify-between text-gray-400">
+                            <span>Shipping</span>
+                            <span class="text-primary font-bold">Free</span>
+                        </div>
+                        <div class="flex justify-between text-xl font-bold pt-4 border-t border-gray-700 group">
+                            <span class="flex items-center gap-2">
+                                Total
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="text-primary">
+                                    <path class="group-hover:animate-pound-curve" d="M18 7c0-5.333-8-5.333-8 0" />
+                                    <path class="group-hover:animate-pound-vert" d="M10 7v14" />
+                                    <path class="group-hover:animate-pound-base" d="M6 21h12" />
+                                    <path class="group-hover:animate-pound-mid" d="M6 13h10" />
+                                </svg>
+                            </span>
+                            <span id="summary-total" class="text-primary">£0.00</span>
+                        </div>
+                    </div>
+
+                    <button id="pay-btn"
+                        class="w-full bg-primary text-secondary font-bold py-4 rounded-xl hover:bg-white hover:scale-105 transition-all shadow-lg shadow-primary/25 disabled:opacity-50 disabled:cursor-not-allowed">
+                        Pay & Place Order
+                    </button>
+                    <p class="text-center text-gray-500 text-xs mt-4 flex items-center justify-center gap-1">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z">
+                            </path>
+                        </svg>
+                        Secure Encryption
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cart = DB.getCart();
+            const orderItemsContainer = document.getElementById('order-items');
+            const subtotalEl = document.getElementById('summary-subtotal');
+            const totalEl = document.getElementById('summary-total');
+            const payBtn = document.getElementById('pay-btn');
+
+            // Pre-fill User Info
+            const user = Auth.getUser();
+            if (user) {
+                if (user.address) document.getElementById('checkout-address').value = user.address;
+                if (user.mobile) document.getElementById('checkout-mobile').value = user.mobile;
+
+                // Try to parse name
+                if (user.name) {
+                    const names = user.name.split(' ');
+                    if (names.length > 0) document.getElementById('checkout-fname').value = names[0];
+                    if (names.length > 1) document.getElementById('checkout-lname').value = names.slice(1).join(' ');
+                }
+            }
+
+            if (cart.length === 0) {
+                window.location.href = 'cart.html';
+                return;
+            }
+
+            // Render Items
+            let total = 0;
+            orderItemsContainer.innerHTML = cart.map(item => {
+                const price = Number(item.price);
+                total += price;
+                return `
+                    <div class="flex gap-3 text-sm">
+                        <div class="w-12 h-12 bg-gray-800 rounded-lg overflow-hidden shrink-0">
+                            <img src="${item.image}" class="w-full h-full object-cover opacity-80">
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-bold truncate text-white">${item.name}</p>
+                            <p class="text-gray-400">Qty: ${item.quantity}</p>
+                        </div>
+                        <div class="font-medium text-white">£${price.toFixed(2)}</div>
+                    </div>
+                `;
+            }).join('');
+
+            subtotalEl.textContent = '£' + total.toFixed(2);
+            totalEl.textContent = '£' + total.toFixed(2);
+
+            // Pay Handler
+            payBtn.addEventListener('click', () => {
+                // Validate Forms
+                // Validate Forms (Explicit IDs to prevent selector issues)
+                const fieldIds = [
+                    'checkout-fname',
+                    'checkout-lname',
+                    'checkout-mobile',
+                    'checkout-city',
+                    'checkout-address',
+                    'checkout-postcode'
+                ];
+
+                let valid = true;
+                fieldIds.forEach(id => {
+                    const input = document.getElementById(id);
+                    if (!input || !input.value.trim()) {
+                        valid = false;
+                        if (input) input.classList.add('border-red-500');
+                    } else {
+                        if (input) input.classList.remove('border-red-500');
+                    }
+                });
+
+                if (!valid) {
+                    Toast.show('Please fill in all fields', 'error');
+                    return;
+                }
+
+                // Create Order
+                payBtn.disabled = true;
+                payBtn.innerHTML = '<svg class="animate-spin h-5 w-5 mx-auto text-secondary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>';
+
+                const shippingData = {
+                    firstName: document.getElementById('checkout-fname').value,
+                    lastName: document.getElementById('checkout-lname').value,
+                    mobile: document.getElementById('checkout-mobile').value,
+                    address: document.getElementById('checkout-address').value,
+                    city: document.getElementById('checkout-city').value,
+                    postcode: document.getElementById('checkout-postcode').value
+                };
+
+                // AUTO-SAVE Address to Profile
+                if (user) {
+                    Auth.updateProfile({
+                        address: shippingData.address,
+                        mobile: shippingData.mobile
+                    });
+                }
+
+                setTimeout(async () => {
+                    const result = await DB.createOrder(user.email, cart, total, shippingData);
+                    console.log("Order Created:", result);
+                    if (result && result.success) {
+                        window.location.href = 'order-success.html?id=' + result.id;
+                    } else {
+                        Toast.show('Order failed. Please try again.', 'error');
+                        payBtn.disabled = false;
+                        payBtn.innerHTML = 'Pay & Place Order';
+                    }
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+
+</html>

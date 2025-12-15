@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head><link rel="icon" href="https://designbundle.co.uk/wp-content/uploads/2025/12/brand-logo-icon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrintHub - Order Placed</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FCCB06',
+                        secondary: '#1F2937',
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="js/https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+
+<body class="bg-gray-50 font-sans flex items-center justify-center min-h-screen">
+
+    <div class="max-w-md w-full mx-4 bg-white p-8 rounded-3xl shadow-xl text-center">
+        <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+            <svg class="w-10 h-10 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+            </svg>
+        </div>
+
+        <h1 class="text-3xl font-black text-gray-900 mb-2">Order Confirmed!</h1>
+        <p class="text-gray-500 mb-8">Thank you for your business. Your order <span id="order-id"
+                class="font-bold text-gray-900">#---</span> has been placed successfully.</p>
+
+        <div class="bg-gray-50 rounded-xl p-4 mb-8">
+            <p class="text-sm text-gray-500">A confirmation email has been sent to:</p>
+            <p id="user-email" class="font-bold text-gray-800">user@example.com</p>
+        </div>
+
+        <div class="space-y-3">
+            <button onclick="window.location.href='dashboard.html'"
+                class="w-full bg-secondary text-white font-bold py-3 rounded-xl hover:bg-gray-800 transition-colors">
+                Go to Dashboard
+            </button>
+            <button onclick="window.location.href='index.html'"
+                class="w-full bg-white text-gray-500 font-bold py-3 rounded-xl hover:bg-gray-50 transition-colors">
+                Back to Home
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Confetti
+        confetti({
+            particleCount: 100,
+            spread: 70,
+            origin: { y: 0.6 }
+        });
+
+        // Params
+        const urlParams = new URLSearchParams(window.location.search);
+        const orderId = urlParams.get('id');
+        if (orderId) document.getElementById('order-id').innerText = '#' + orderId;
+
+        // Auth
+        if (typeof Auth !== 'undefined') {
+            const user = Auth.getUser();
+            if (user) document.getElementById('user-email').innerText = user.email;
+        }
+    </script>
+</body>
+
+</html>
+

@@ -1,0 +1,87 @@
+<!-- Floating Header -->
+<!-- Floating Header Wrapper -->
+<div class="px-4 pb-4 transition-all duration-300">
+    <header
+        class="max-w-7xl mx-auto bg-white/95 backdrop-blur-md rounded-full shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 flex justify-between items-center h-16 px-2 pl-6 pr-2 lg:px-6 relative">
+
+        <!-- Logo -->
+        <div class="flex items-center gap-3 cursor-pointer group" onclick="window.location.href='index.html'">
+            <img src="https://designbundle.co.uk/wp-content/uploads/2025/12/brand-logo.png" alt="PrintHub"
+                class="h-8 w-auto hover:brightness-110 transition-all">
+            <span
+                class="font-bold text-lg tracking-tight text-secondary group-hover:text-primary transition-colors">PrintHub</span>
+        </div>
+
+        <!-- Centered Desktop Nav -->
+        <nav class="hidden lg:flex items-center gap-8">
+            <a href="index.html" class="text-sm font-bold text-gray-600 hover:text-secondary transition-colors">Home</a>
+            <a href="index.html#products"
+                class="text-sm font-bold text-gray-600 hover:text-secondary transition-colors">Products</a>
+            <a href="index.html#how-it-works"
+                class="text-sm font-bold text-gray-600 hover:text-secondary transition-colors">How it Works</a>
+            <a href="index.html#testimonials"
+                class="text-sm font-bold text-gray-600 hover:text-secondary transition-colors">Reviews</a>
+        </nav>
+
+        <!-- Right Actions Container -->
+        <div class="flex items-center gap-3">
+            <!-- Search Button -->
+            <button class="p-2 text-gray-500 hover:text-secondary transition-colors relative group">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </button>
+
+            <!-- Auth Section (Login Only) -->
+            <div id="nav-auth-group" class="hidden md:flex items-center gap-3">
+                <a href="login.html" id="nav-login-btn"
+                    class="text-sm font-bold text-gray-600 hover:text-secondary px-3 py-2 rounded-full transition-all">
+                    Log in
+                </a>
+            </div>
+
+            <!-- Dashboard Button (Right next to Cart, Hidden by Default) -->
+            <div id="nav-dashboard-container" class="hidden">
+                <a href="admin.html" id="nav-dashboard-btn"
+                    class="px-5 py-2 text-sm font-bold text-white bg-black rounded-full hover:bg-gray-800 transition-all shadow-md flex items-center gap-2 group dashboard-btn">
+                    Dashboard
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        class="text-white">
+                        <rect class="animate-tile0" width="7" height="9" x="3" y="3" rx="1" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></rect>
+                        <rect class="animate-tile1" width="7" height="5" x="14" y="3" rx="1" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></rect>
+                        <rect class="animate-tile2" width="7" height="9" x="14" y="12" rx="1" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></rect>
+                        <rect class="animate-tile3" width="7" height="5" x="3" y="16" rx="1" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></rect>
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Cart (Beside Dashboard) -->
+            <button onclick="window.location.href='cart.html'"
+                class="relative p-2 text-gray-900 bg-gray-100 rounded-full hover:bg-gray-200 transition-colors ml-1">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                </svg>
+                <span
+                    class="absolute -top-1 -right-1 bg-secondary text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center transform scale-0 group-hover:scale-100 transition-transform cart-badge"
+                    id="cart-badge-header">0</span>
+            </button>
+
+            <!-- Mobile Menu -->
+            <button onclick="toggleMenu()" class="lg:hidden p-2 text-gray-900 ml-1 group">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path class="group-hover:animate-menu-line1" d="M4 12h16" />
+                    <path class="group-hover:animate-menu-line2" d="M4 18h16" />
+                    <path class="group-hover:animate-menu-line3" d="M4 6h16" />
+                </svg>
+            </button>
+        </div>
+    </header>
+</div>

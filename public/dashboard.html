@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" href="https://designbundle.co.uk/wp-content/uploads/2025/12/brand-logo-icon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrintHub - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/theme-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/db.js"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+
+<body class="bg-gray-50 font-sans" style="visibility: hidden;">
+
+    <!-- Sidebar & Content Layout -->
+    <div class="flex h-screen overflow-hidden bg-gray-50">
+        <!-- Mobile Header -->
+        <div
+            class="md:hidden fixed top-0 w-full bg-secondary text-white z-50 flex items-center justify-between p-4 shadow-md">
+            <div class="flex items-center gap-2">
+                <img src="assets/images/brand-logo.png" alt="Logo" class="h-6 w-auto">
+                <span class="font-bold text-lg">PrintHub</span>
+            </div>
+            <button onclick="document.getElementById('mobile-sidebar').classList.toggle('-translate-x-full')"
+                class="p-2">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
+                    </path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Sidebar Overlay (Same content as Desktop Sidebar but absolute) -->
+        <aside id="mobile-sidebar"
+            class="md:hidden fixed inset-y-0 left-0 w-64 bg-secondary text-white z-40 transform -translate-x-full transition-transform duration-300 flex flex-col pt-16">
+            <nav class="flex-1 p-4 space-y-2">
+                <a href="dashboard.html"
+                    class="flex items-center gap-3 px-4 py-3 bg-gray-700 rounded-lg text-primary font-medium group">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        class="text-primary group-hover:text-white transition-colors">
+                        <rect class="animate-tileX" width="7" height="9" x="3" y="3" rx="1" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></rect>
+                        <rect class="animate-tileX" width="7" height="5" x="14" y="3" rx="1" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></rect>
+                        <rect class="animate-tileX" width="7" height="9" x="14" y="12" rx="1" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></rect>
+                        <rect class="animate-tileX" width="7" height="5" x="3" y="16" rx="1" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></rect>
+                    </svg>
+                    Dashboard</a>
+                <a href="my-orders.html"
+                    class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-gray-800 rounded-lg group">
+                    <svg class="w-5 h-5 text-gray-400 group-hover:text-white transition-colors" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24">
+                        <line class="animate-menu-line" x1="4" y1="6" x2="20" y2="6" stroke-width="2"
+                            stroke-linecap="round"></line>
+                        <line class="animate-menu-line" x1="4" y1="12" x2="20" y2="12" stroke-width="2"
+                            stroke-linecap="round"></line>
+                        <line class="animate-menu-line" x1="4" y1="18" x2="20" y2="18" stroke-width="2"
+                            stroke-linecap="round"></line>
+                    </svg>
+                    My Orders</a>
+                <a href="my-designs.html"
+                    class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-gray-800 rounded-lg group">
+                    <svg class="w-5 h-5 text-gray-400 group-hover:text-white transition-colors" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24">
+                        <path class="group-hover:animate-upload-tray" stroke-linecap="round" stroke-linejoin="round"
+                            stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1"></path>
+                        <path class="group-hover:animate-upload-shaft" stroke-linecap="round" stroke-linejoin="round"
+                            stroke-width="2" d="M12 12V4m0 0l-4 4m4-4l4 4"></path>
+                    </svg>
+                    My Designs</a>
+                <a href="settings.html"
+                    class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-gray-800 rounded-lg group">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="text-gray-400 group-hover:text-white transition-colors">
+                        <g class="group-hover:animate-settings-spin origin-center">
+                            <path class="group-hover:animate-gear-draw"
+                                d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+                            <circle class="group-hover:animate-core-draw" cx="12" cy="12" r="3" />
+                        </g>
+                    </svg>
+                    Settings</a>
+            </nav>
+            <div class="p-4 border-t border-gray-700 space-y-2">
+                <a href="index.html" class="flex items-center gap-2 text-gray-400 hover:text-white px-2 py-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                    </svg>
+                    Back to Website
+                </a>
+                <button onclick="Auth.logout()"
+                    class="w-full flex items-center gap-2 text-red-400 hover:text-red-300 px-2 py-1 group">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path class="group-hover:animate-logout-arrow" d="m16 17 5-5-5-5" />
+                        <path class="group-hover:animate-logout-arrow" d="M21 12H9" />
+                        <path class="group-hover:animate-logout-door" d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                    </svg>
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Sidebar -->
+        <aside class="w-64 bg-secondary text-white hidden md:flex flex-col">
+            <div class="p-6 flex items-center gap-2 border-b border-gray-700">
+                <div class="flex items-center gap-2 cursor-pointer" onclick="window.location.href='index.html'">
+                    <img src="assets/images/brand-logo.png" alt="PrintHub Logo" class="h-8 w-auto">
+                    <span class="font-bold text-xl tracking-tight text-white">PrintHub</span>
+                </div>
+            </div>
+
+            <nav class="flex-1 p-4 space-y-2">
+                <a href="dashboard.html"
+                    class="flex items-center gap-3 px-4 py-3 bg-gray-700 rounded-lg text-primary font-medium group">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        class="text-primary group-hover:text-white transition-colors">
+                        <rect class="animate-tileX" width="7" height="9" x="3" y="3" rx="1" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></rect>
+                        <rect class="animate-tileX" width="7" height="5" x="14" y="3" rx="1" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></rect>
+                        <rect class="animate-tileX" width="7" height="9" x="14" y="12" rx="1" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></rect>
+                        <rect class="animate-tileX" width="7" height="5" x="3" y="16" rx="1" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></rect>
+                    </svg>
+                    Dashboard
+                </a>
+                <a href="my-orders.html"
+                    class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-gray-800 hover:text-white rounded-lg transition-colors group">
+                    <svg class="w-5 h-5 text-gray-400 group-hover:text-white transition-colors" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10">
+                        </path>
+                    </svg>
+                    My Orders
+                </a>
+                <a href="my-designs.html"
+                    class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-gray-800 hover:text-white rounded-lg transition-colors group">
+                    <svg class="w-5 h-5 text-gray-400 group-hover:text-white transition-colors" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24">
+                        <path class="group-hover:animate-upload-tray" stroke-linecap="round" stroke-linejoin="round"
+                            stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1"></path>
+                        <path class="group-hover:animate-upload-shaft" stroke-linecap="round" stroke-linejoin="round"
+                            stroke-width="2" d="M12 12V4m0 0l-4 4m4-4l4 4"></path>
+                    </svg>
+                    My Designs
+                </a>
+                <a href="settings.html"
+                    class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-gray-800 rounded-lg group">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <g class="group-hover:animate-settings-spin origin-center">
+                            <path class="group-hover:animate-gear-draw"
+                                d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+                            <circle class="group-hover:animate-core-draw" cx="12" cy="12" r="3" />
+                        </g>
+                    </svg>
+                    Settings
+                </a>
+            </nav>
+
+            <div class="p-4 border-t border-gray-700 space-y-2">
+                <a href="index.html"
+                    class="flex items-center gap-2 text-gray-400 hover:text-white px-2 py-1 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                    </svg>
+                    Back to Website
+                </a>
+                <button onclick="Auth.logout()"
+                    class="w-full flex items-center gap-2 text-red-400 hover:text-red-300 px-2 py-1 group">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path class="group-hover:animate-logout-arrow" d="m16 17 5-5-5-5" />
+                        <path class="group-hover:animate-logout-arrow" d="M21 12H9" />
+                        <path class="group-hover:animate-logout-door" d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                    </svg>
+                    Logout
+                </button>
+                <div class="flex items-center gap-3 mt-4 pt-4 border-t border-gray-700 px-2">
+                    <div
+                        class="w-8 h-8 bg-primary rounded-full flex items-center justify-center font-bold text-secondary text-sm">
+                        <span id="user-initial">U</span>
+                    </div>
+                    <span id="user-name" class="font-medium text-gray-400 text-sm truncate">User</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Content -->
+        <main class="flex-1 overflow-y-auto relative z-0 pt-16 md:pt-0">
+            <div class="p-8">
+                <!-- Welcome Banner -->
+                <div
+                    class="bg-gradient-to-r from-secondary to-gray-800 rounded-2xl p-8 text-white mb-8 shadow-lg relative overflow-hidden">
+                    <div class="relative z-10">
+                        <h2 class="text-3xl font-bold mb-2">Welcome back, <span id="welcome-name">Printer</span>! 👋
+                        </h2>
+                        <p class="text-gray-300 mb-6">You have 0 pending orders and 1 draft design.</p>
+                        <button onclick="window.location.href='my-designs.html'"
+                            class="bg-primary text-secondary font-bold px-6 py-3 rounded-lg hover:bg-yellow-400 transition-colors">
+                            Start New Project
+                        </button>
+                    </div>
+                    <div
+                        class="absolute right-0 top-0 h-full w-1/2 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]">
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <div class="text-gray-500 text-sm font-medium mb-1">Total Orders</div>
+                        <div class="text-3xl font-bold text-secondary">0</div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <div class="text-gray-500 text-sm font-medium mb-1">Saved Designs</div>
+                        <div class="text-3xl font-bold text-secondary" id="saved-designs-count">0</div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <div class="text-gray-500 text-sm font-medium mb-1">Account Balance</div>
+                        <div class="text-3xl font-bold text-green-500">£0.00</div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Recent Activity</h3>
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden mb-8">
+                    <div class="p-8 text-center text-gray-500">
+                        <div class="mb-4">
+                            <svg class="w-16 h-16 mx-auto text-gray-300" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01">
+                                </path>
+                            </svg>
+                        </div>
+                        <p>No recent activity.</p>
+                        <p class="text-sm">Your order history will appear here.</p>
+                    </div>
+                </div>
+
+                <!-- Product Catalog -->
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-bold text-gray-800">Popular Products</h2>
+                    <a href="index.html#products" class="text-primary hover:text-yellow-600 font-medium">View All</a>
+                </div>
+                <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Products will be loaded here dynamically -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" href="https://designbundle.co.uk/wp-content/uploads/2025/12/brand-logo-icon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrintHub - Login & Registration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/theme-config.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="js/auth.js"></script>
+    <script>
+        // Check Auth Immediately
+        if (typeof Auth !== 'undefined' && Auth.getUser()) {
+            window.location.href = 'dashboard.html';
+        }
+    </script>
+    <link rel="stylesheet" href="css/login.css">
+</head>
+
+<body class="bg-gray-50 flex items-center justify-center min-h-screen p-4">
+
+    <div
+        class="bg-white shadow-2xl rounded-2xl overflow-hidden max-w-6xl w-full flex flex-col md:flex-row min-h-[700px]">
+
+        <!-- Left Panel: Forms -->
+        <div class="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center relative">
+
+            <!-- Login Form -->
+            <div id="login-form" class="transition-all duration-300">
+                <div class="mb-8 text-center md:text-left">
+                    <h2 class="text-3xl font-extrabold text-gray-900 mb-2">Welcome Back</h2>
+                    <p class="text-gray-500">Please enter your details to sign in.</p>
+                </div>
+
+                <form onsubmit="return handleLogin(event)" class="space-y-6">
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                        <input type="email" id="email"
+                            class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                            placeholder="you@example.com" onfocus="setMascot('neutral')"
+                            onblur="validateField(this, 'email')">
+                        <p id="email-error" class="text-red-500 text-xs mt-1 hidden">That email looks like a paper jam!
+                            Check the format.</p>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                            <a href="#" class="text-sm text-primary hover:underline font-semibold">Forgot password?</a>
+                        </div>
+                        <div class="relative">
+                            <input type="password" id="password"
+                                class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all pr-10"
+                                placeholder="••••••••" onfocus="setMascot('neutral')"
+                                onblur="validateField(this, 'password')">
+                            <button type="button" onclick="togglePassword('password', this)"
+                                class="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 hover:text-gray-700 focus:outline-none group">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path class="group-hover:animate-eye-arc"
+                                        d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" />
+                                    <path class="group-hover:animate-eye-arc"
+                                        d="M14.084 14.158a3 3 0 0 1-4.242-4.242" />
+                                    <path class="group-hover:animate-eye-arc"
+                                        d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" />
+                                    <path class="group-hover:animate-eye-slash" d="m2 2 20 20" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full bg-primary hover:bg-yellow-400 text-gray-900 font-bold p-4 rounded-lg transition-colors shadow-lg transform hover:-translate-y-0.5">
+                        Login
+                    </button>
+                </form>
+
+                <div class="mt-8">
+                    <div class="relative">
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="w-full border-t border-gray-300"></div>
+                        </div>
+                        <div class="relative flex justify-center text-sm">
+                            <span class="px-2 bg-white text-gray-500">Or continue with</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 grid grid-cols-2 gap-3">
+                        <button
+                            class="flex items-center justify-center w-full p-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
+                            <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google"
+                                class="w-5 h-5 mr-2">
+                            <span class="text-gray-700 font-medium text-sm">Google</span>
+                        </button>
+                        <button
+                            class="flex items-center justify-center w-full p-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
+                            <img src="https://www.svgrepo.com/show/475647/facebook-color.svg" alt="Facebook"
+                                class="w-5 h-5 mr-2">
+                            <span class="text-gray-700 font-medium text-sm">Facebook</span>
+                        </button>
+                    </div>
+                </div>
+
+                <p class="text-center text-gray-600 mt-8">
+                    New to PrintHub?
+                    <a href="#" onclick="toggleForms()" class="text-secondary font-bold hover:underline">Create an
+                        account</a>
+                </p>
+            </div>
+
+            <!-- Registration Form (Hidden) -->
+            <div id="register-form" class="hidden transition-all duration-300">
+                <div class="mb-8 text-center md:text-left">
+                    <h2 class="text-3xl font-extrabold text-gray-900 mb-2">Join the Club</h2>
+                    <p class="text-gray-500">Start your high-quality printing journey.</p>
+                </div>
+
+                <form class="space-y-5" onsubmit="return handleRegister(event)">
+                    <div>
+                        <label for="reg-name" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                        <input type="text" id="reg-name"
+                            class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                            placeholder="John Doe" onfocus="setMascot('neutral')">
+                    </div>
+                    <div>
+                        <label for="reg-email" class="block text-sm font-medium text-gray-700 mb-1">Email
+                            Address</label>
+                        <input type="email" id="reg-email"
+                            class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                            placeholder="you@example.com" onfocus="setMascot('neutral')"
+                            onblur="validateField(this, 'email')">
+                    </div>
+                    <div>
+                        <label for="reg-password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                        <div class="relative">
+                            <input type="password" id="reg-password"
+                                class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all pr-10"
+                                placeholder="••••••••" onfocus="setMascot('neutral')"
+                                onblur="validateField(this, 'password')">
+                            <button type="button" onclick="togglePassword('reg-password', this)"
+                                class="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 hover:text-gray-700 focus:outline-none">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit"
+                        class="w-full bg-primary hover:bg-yellow-400 text-gray-900 font-bold p-4 rounded-lg transition-colors shadow-lg transform hover:-translate-y-0.5">
+                        Sign Up
+                    </button>
+                </form>
+
+                <p class="text-center text-gray-600 mt-8">
+                    Already have an account?
+                    <a href="#" onclick="toggleForms()" class="text-secondary font-bold hover:underline">Login here</a>
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Right Panel: Interactive Character Area -->
+        <div
+            class="hidden md:flex w-1/2 bg-secondary relative overflow-hidden items-center justify-center group flex-col">
+
+            <!-- Background Pattern -->
+            <div class="absolute inset-0 opacity-10"
+                style="background-image: radial-gradient(#FCCB06 1px, transparent 1px); background-size: 20px 20px;">
+            </div>
+
+            <!-- Character Container -->
+            <div class="relative z-20 flex flex-col items-center justify-center p-8 transition-all duration-500">
+
+                <!-- Mascot Image -->
+                <div class="relative w-80 h-80 mb-8">
+                    <!-- Glow Effect -->
+                    <div class="absolute inset-0 bg-primary opacity-20 blur-3xl rounded-full"></div>
+
+                    <img id="mascot-image"
+                        src="https://designbundle.co.uk/wp-content/uploads/2025/12/printbot_neutral.jpg"
+                        alt="PrintBot Mascot"
+                        class="w-full h-full object-contain relative z-10 drop-shadow-2xl transition-transform duration-100 ease-out">
+                </div>
+
+                <!-- Dialogue Bubble -->
+                <div id="mascot-dialogue"
+                    class="bg-white p-6 rounded-xl shadow-xl max-w-xs text-center transform transition-all duration-300 translate-y-0 opacity-100 relative">
+                    <!-- Triangle pointer -->
+                    <div
+                        class="absolute -top-3 left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-b-[12px] border-b-white">
+                    </div>
+
+                    <h3 id="dialogue-title" class="text-xl font-bold text-gray-800 mb-1">Hello!</h3>
+                    <p id="dialogue-text" class="text-gray-600">I'm PrintBot! Login to access your designs.</p>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+    </div>
+
+    <script src="js/login.js"></script>
+</body>
+
+</html>
