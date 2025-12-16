@@ -38,6 +38,37 @@ app.get('/api/health', async (req, res) => {
     }
 });
 
+// Debug: DB Connection Test
+app.get('/api/debug-db', async (req, res) => {
+    try {
+        const connection = await db.getConnection();
+        const [rows] = await connection.query('SELECT DATABASE() as dbName, USER() as dbUser');
+        connection.release();
+        res.json({
+            status: 'success',
+            message: 'Database Connected Successfully',
+            details: rows[0],
+            env: {
+                host: process.env.DB_HOST || 'default (localhost)',
+                user: process.env.DB_USER,
+                db: process.env.DB_NAME
+            }
+        });
+    } catch (err) {
+        res.status(500).json({
+            status: 'error',
+            message: 'Database Connection Failed',
+            error: err.message,
+            code: err.code,
+            env: {
+                host: process.env.DB_HOST,
+                user: process.env.DB_USER,
+                db: process.env.DB_NAME
+            }
+        });
+    }
+});
+
 // Products API
 app.get('/api/products', async (req, res) => {
     try {
